@@ -104,6 +104,12 @@ const translations = {
     privacyNotice:
       "🔒 Your details are not stored on this website. Submitting opens WhatsApp with your information pre-filled so you can send it directly to me. Nothing is shared with anyone else.",
     formSubmit: "Send via WhatsApp",
+    formSuccess:
+      "Opening WhatsApp with your enquiry pre-filled — just press send!",
+    langSelectorLabel: "Language selector",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    aboutPhotoNote: "🪴 [OWNER PHOTO — replace this placeholder image]",
 
     footerTagline: "Small steps towards a healthier lifestyle.",
     footerNavTitle: "Explore",
@@ -207,6 +213,11 @@ const translations = {
     privacyNotice:
       "🔒 તમારી વિગતો આ વેબસાઇટ પર સંગ્રહિત થતી નથી. સબમિટ કરવાથી વોટ્સએપ ખૂલે છે જ્યાં તમારી માહિતી પહેલેથી લખેલી હોય છે — તમે સીધા મને મોકલી શકો. કોઈ વ્યક્તિ સાથે શેર થતું નથી.",
     formSubmit: "વોટ્સએપ પર મોકલો",
+    formSuccess: "તમારી પૂછપરછ સાથે વોટ્સએપ ખૂલી રહ્યું છે — ફક્ત મોકલવાનું દબાવો!",
+    langSelectorLabel: "ભાષા પસંદગી",
+    openMenu: "મેનુ ખોલો",
+    closeMenu: "મેનુ બંધ કરો",
+    aboutPhotoNote: "🪴 [માલિકનો ફોટો — આ સ્થાનધારક ચિત્ર બદલો]",
 
     footerTagline: "સ્વસ્થ જીવન તરફ નાના પગલાં.",
     footerNavTitle: "શોધો",
@@ -309,6 +320,11 @@ const translations = {
     privacyNotice:
       "🔒 आपकी जानकारी इस वेबसाइट पर संग्रहीत नहीं होती। सबमिट करने पर व्हाट्सएप खुलता है जहाँ आपकी जानकारी पहले से लिखी होती है — आप सीधे मुझे भेज सकते हैं। किसी और के साथ साझा नहीं होती।",
     formSubmit: "व्हाट्सएप पर भेजें",
+    formSuccess: "आपकी पूछताछ के साथ व्हाट्सएप खुल रहा है — बस भेजें दबाएँ!",
+    langSelectorLabel: "भाषा चयनकर्ता",
+    openMenu: "मेन्यू खोलें",
+    closeMenu: "मेन्यू बंद करें",
+    aboutPhotoNote: "🪴 [स्वामी का फोटो — यह स्थानधारक चित्र बदलें]",
 
     footerTagline: "स्वस्थ जीवन की ओर छोटे कदम।",
     footerNavTitle: "देखें",
@@ -350,6 +366,12 @@ function applyLanguage(lang) {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang))
   );
 
+  currentLang = lang;
+  navToggle.setAttribute(
+    "aria-label",
+    siteNav.classList.contains("open") ? dict.closeMenu : dict.openMenu
+  );
+
   try {
     localStorage.setItem("preferred-lang", lang);
   } catch {
@@ -369,6 +391,14 @@ try {
   /* ignore */
 }
 
+/*
+   Centralized WhatsApp links: every wa.me link in the page is rebuilt from
+   WHATSAPP_NUMBER, so the number only needs editing in one place.
+*/
+document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+});
+
 /* ------------------------------------------------------------
    4. HEADER + MOBILE NAVIGATION
    ------------------------------------------------------------ */
@@ -382,10 +412,14 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+let currentLang = "en";
+
 navToggle.addEventListener("click", () => {
   const open = siteNav.classList.toggle("open");
+  const label =
+    translations[currentLang][open ? "closeMenu" : "openMenu"] || (open ? "Close menu" : "Open menu");
   navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  navToggle.setAttribute("aria-label", label);
 });
 
 siteNav.querySelectorAll("a").forEach((link) =>
@@ -478,7 +512,9 @@ form.addEventListener("submit", (event) => {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   window.open(url, "_blank", "noopener");
 
-  formStatus.textContent = "Opening WhatsApp with your enquiry pre-filled — just press send!";
+  formStatus.textContent =
+    translations[currentLang].formSuccess ||
+    "Opening WhatsApp with your enquiry pre-filled — just press send!";
   formStatus.classList.remove("error");
   formStatus.classList.add("visible");
   form.reset();
