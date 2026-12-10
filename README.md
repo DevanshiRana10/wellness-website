@@ -1,35 +1,84 @@
-# Wellness with Krupa
+# Wellness with Vrunda
 
-A premium, mobile-first personal wellness website built with plain HTML, CSS and vanilla JavaScript. No frameworks, no backend, no database — nothing is stored anywhere.
+Personal wellness awareness website for **Wellness with Vrunda** — sharing simple everyday guidance on balanced nutrition, daily hydration, healthy lifestyle habits, physical activity, and self-care. Visitors can browse in **English**, **Gujarati (ગુજરાતી)**, or **Hindi (हिन्दी)** and submit enquiries that save to Google Sheets and open WhatsApp with a pre-filled message.
 
-## What's inside
+> **Note:** Content on this website is general wellness education only and is not medical advice.
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | All sections: navigation, hero, about, wellness awareness cards, contact + enquiry form, footer |
-| `style.css` | Sage green / forest green / cream theme, responsive layout, animations |
-| `script.js` | Language switcher (English / ગુજરાતી / हिन्दी), mobile menu, scroll animations, form validation + WhatsApp message |
+---
 
-## How the enquiry form works
+## Technologies Used
 
-Submitting the form **does not save anything**. It validates the fields, then opens WhatsApp with a pre-filled message containing the name, mobile number, preferred language, area of interest and message. The visitor just presses send in WhatsApp.
+- **HTML5** — semantic single-page structure (`index.html`)
+- **CSS3** — custom properties, responsive grid/flex layouts, and scroll-reveal animations (`src/css/style.css`)
+- **Vanilla JavaScript (ES Modules)** — multilingual switching, form validation, Google Sheets integration, and WhatsApp pre-fill (`src/js/script.js`)
+- **Vite (`^5.4.2`)** — local development server and production bundler
 
-## Editing your personal details
+---
 
-Everything marked `XXXXXXXXXX`, `YOUR_...` or `[OWNER ...]` is a placeholder for you to replace:
+## Folder Structure
 
-1. **WhatsApp number** — in `script.js` (top of file, `WHATSAPP_NUMBER`, digits only, e.g. `919812345678`) **and** in the `wa.me` links in `index.html`.
-2. **Owner name** — `OWNER_NAME` at the top of `script.js`, plus the brand text in `index.html` and in all three language blocks.
-3. **Owner photograph** — replace the placeholder image URL in the About section with a personal photo.
-4. **Instagram / Facebook** — replace `YOUR_INSTAGRAM` and `YOUR_FACEBOOK` in `index.html`.
-5. **Intro text** — edit the About paragraphs directly in `index.html`, or in the `translations` object in `script.js` (the language switcher rewrites the text, so keep both in sync).
+```text
+wellness-website/
+├── .bolt/                 # Original Bolt.new project metadata and notes
+├── public/
+│   └── images/            # Static images placed here are served at /images/...
+├── src/
+│   ├── css/
+│   │   └── style.css      # Website styling and responsive breakpoints
+│   └── js/
+│       └── script.js      # Translations, navigation, validation, Google Sheets & WhatsApp
+├── .gitignore
+├── index.html             # Main website entry page
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-## Language switcher
+---
 
-The header has an EN / ગુજ / हिं selector. The visitor's choice is remembered in their browser. All page text, form labels and error messages are translated.
+## Getting Started
 
-## Notes
+### 1. Install dependencies
 
-- The wellness content is general education only and the footer carries a disclaimer that it is not medical advice.
-- Photos are loaded from Pexels (free stock photography). Replace them with your own photos whenever you're ready.
-- To view the site locally, run `npm run dev` and open the preview.
+```bash
+npm install
+```
+
+### 2. Run the local development server
+
+```bash
+npm run dev
+```
+
+Open the local URL printed in the terminal (usually `http://localhost:5173/`).
+
+### 3. Create a production build
+
+```bash
+npm run build
+```
+
+Vite outputs the optimized static site into `dist/`. To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+---
+
+## Configuration & Customization
+
+### WhatsApp Configuration
+- **Number & greeting name:** Update `WHATSAPP_NUMBER` (digits only with country code, e.g. `"919898815724"`) and `OWNER_NAME` at the top of `src/js/script.js`.
+- **Displayed phone number:** Update the visible `+91 9898815724` text in the Contact section of `index.html`. (`src/js/script.js` automatically keeps all `wa.me` link `href` attributes synced with `WHATSAPP_NUMBER`.)
+
+### Google Sheets Integration
+- **Web App endpoint & lead source:** Update `GOOGLE_SCRIPT_URL` and `LEAD_SOURCE` at the top of `src/js/script.js`.
+- **Expected sheet columns:** `Timestamp`, `Customer Name`, `Mobile Number`, `Preferred Language`, `Area of Interest`, `Message`, `Lead Source`.
+- Enquiries are sent via a CORS `POST` request to the Google Apps Script Web App URL (no Google API keys or spreadsheet IDs are stored in frontend code).
+
+### Images, Branding & Social Links
+- **About section photograph:** Save Vrunda's photo in `public/images/` (for example, `public/images/vrunda.jpg`), then follow the `OWNER PHOTOGRAPH PLACEHOLDER` comment in `index.html` to swap `.about-photo-placeholder` for an `<img>` tag pointing to `images/vrunda.jpg`.
+- **Hero & wellness card photos:** Configured in `index.html` (currently using Pexels URLs). If you add local copies later, place them in `public/images/` and update the `src` paths in `index.html`.
+- **Favicon & social preview metadata:** Update `<link rel="icon">` and `og:image` / `twitter:image` tags in `<head>` of `index.html`.
+- **Social links & copy:** Update Instagram/Facebook links in `index.html`, and keep `translations` (`en`, `gu`, `hi`) in `src/js/script.js` in sync with `index.html` text.

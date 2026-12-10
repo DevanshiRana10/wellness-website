@@ -1,14 +1,17 @@
 /* ============================================================
-   Wellness with Krupa — script.js
-   No data is stored anywhere. The enquiry form simply opens
-   WhatsApp with a pre-filled message.
+   Wellness with Vrunda — script.js
+   Saves enquiries to Google Sheets via Google Apps Script and
+   opens WhatsApp with a pre-filled message.
    ============================================================ */
 
 /* ------------------------------------------------------------
    1. EDITABLE SETTINGS
    ------------------------------------------------------------ */
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // ← country code + mobile number, digits only
-const OWNER_NAME = "Krupa"; // ← used in the WhatsApp message greeting
+const WHATSAPP_NUMBER = "919898815724"; // ← country code + mobile number, digits only
+const OWNER_NAME = "Vrunda"; // ← used in the WhatsApp message greeting
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzXETxJ6aaJKekoeQfSxNqXlujyDEuvvhNk-fAsZ6Z6MHdd0K_CwIvPOhN0MFpeQxsk/exec";
+const LEAD_SOURCE = "Website - Wellness with Vrunda";
 
 /* ------------------------------------------------------------
    2. TRANSLATIONS (EN / GU / HI)
@@ -16,7 +19,7 @@ const OWNER_NAME = "Krupa"; // ← used in the WhatsApp message greeting
 const translations = {
   en: {
     skipLink: "Skip to main content",
-    brand: "Wellness with Krupa",
+    brand: "Wellness with Vrunda",
     navHome: "Home",
     navAbout: "About",
     navWellness: "Wellness Awareness",
@@ -32,9 +35,10 @@ const translations = {
 
     aboutEyebrow: "About Me",
     aboutTitle: "Your Wellness Journey Matters.",
-    aboutPhotoAlt: "[OWNER PHOTO — replace with a personal photograph]",
+    aboutPhotoAlt: "Placeholder for Vrunda's photograph",
+    aboutPhotoPlaceholder: "Photograph coming soon",
     aboutP1:
-      "Hello! I'm Krupa, an independent wellness professional based in India. My own journey towards a healthier, more balanced life began with small everyday changes — and it inspired me to share what I learn with others.",
+      "Hello! I'm Vrunda, an independent wellness professional based in India. My own journey towards a healthier, more balanced life began with small everyday changes — and it inspired me to share what I learn with others.",
     aboutP2:
       "I believe wellness isn't about quick fixes or perfection. It's about building simple, sustainable habits around nutrition, hydration, movement and rest that fit into real, busy lives.",
     aboutP3:
@@ -72,7 +76,7 @@ const translations = {
       "Have a question or want to know more? Send an enquiry below or message me directly on WhatsApp. I usually respond in Gujarati, Hindi or English.",
     contactWhatsappLabel: "WhatsApp",
     contactInstagramLabel: "Instagram",
-    contactInstagramLink: "@your_instagram",
+    contactInstagramLink: "@health_goals01",
     contactFacebookLabel: "Facebook",
     contactFacebookLink: "Your Facebook Page",
     contactWhatsappBtn: "Chat on WhatsApp",
@@ -90,26 +94,23 @@ const translations = {
     fieldLanguageHi: "Hindi",
     fieldLanguageEn: "English",
     fieldErrorLanguage: "Please choose a language.",
-    fieldInterest: "Area of Interest",
-    fieldInterestPlaceholder: "Select an area",
-    fieldInterest1: "Balanced Nutrition",
-    fieldInterest2: "Daily Hydration",
-    fieldInterest3: "Healthy Lifestyle Habits",
-    fieldInterest4: "Physical Activity",
-    fieldInterest5: "General Wellness",
-    fieldErrorInterest: "Please choose an area of interest.",
-    fieldMessage: "Message",
-    fieldMessagePh: "Tell me briefly how I can help…",
-    fieldErrorMessage: "Please write a short message.",
+    fieldMessage: "Write your health problem",
+    fieldMessagePh: "Briefly describe your health problem…",
     privacyNotice:
-      "🔒 Your details are not stored on this website. Submitting opens WhatsApp with your information pre-filled so you can send it directly to me. Nothing is shared with anyone else.",
+      "🔒 Your enquiry is saved securely for follow-up and opens WhatsApp with your details pre-filled so you can message me directly.",
     formSubmit: "Send via WhatsApp",
+    formSubmitting: "Sending…",
     formSuccess:
-      "Opening WhatsApp with your enquiry pre-filled — just press send!",
+      "Enquiry saved! Opening WhatsApp with your details — just press send.",
+    formSuccessPopupBlocked:
+      "Enquiry saved! Your browser blocked the WhatsApp pop-up — tap below to open WhatsApp:",
+    formSaveError:
+      "Could not save your enquiry to Google Sheets. Your details are still in the form — please try again or tap below to send via WhatsApp:",
+    formFallbackWhatsapp: "Open WhatsApp",
     langSelectorLabel: "Language selector",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    aboutPhotoNote: "🪴 [OWNER PHOTO — replace this placeholder image]",
+    aboutPhotoNote: "🪴 [OWNER PHOTO — add Vrunda's photograph here]",
 
     footerTagline: "Small steps towards a healthier lifestyle.",
     footerNavTitle: "Explore",
@@ -120,12 +121,12 @@ const translations = {
     footerDisclaimer:
       "Disclaimer: The content on this website is for general wellness education only and is not medical advice. Please consult a qualified healthcare professional regarding your health.",
     footerCopy:
-      "© 2026 Wellness with Krupa · Independent wellness professional · All rights reserved.",
+      "© 2026 Wellness with Vrunda · Independent wellness professional · All rights reserved.",
   },
 
   gu: {
     skipLink: "મુખ્ય સામગ્રી પર જાઓ",
-    brand: "વેલનેસ વિથ કૃપા",
+    brand: "વેલનેસ વિથ વૃંદા",
     navHome: "હોમ",
     navAbout: "મારા વિશે",
     navWellness: "વેલનેસ જાગૃતિ",
@@ -141,9 +142,10 @@ const translations = {
 
     aboutEyebrow: "મારા વિશે",
     aboutTitle: "તમારી વેલનેસ યાત્રા મહત્વપૂર્ણ છે.",
-    aboutPhotoAlt: "[માલિકનો ફોટો — વ્યક્તિગત ફોટો સાથે બદલો]",
+    aboutPhotoAlt: "વૃંદાના ફોટો માટે સ્થાનધારક",
+    aboutPhotoPlaceholder: "ફોટો ટૂંક સમયમાં ઉમેરાશે",
     aboutP1:
-      "નમસ્તે! હું કૃપા, ભારતમાં સ્વતંત્ર વેલનેસ પ્રોફેશનલ છું. સ્વસ્થ અને સંતુલિત જીવન તરફની મારી યાત્રા રોજિંદા નાના બદલાવથી શરૂ થઈ — અને મેં જે શીખ્યો તે અન્યોને શેર કરવા પ્રેરણા મળી.",
+      "નમસ્તે! હું વૃંદા, ભારતમાં સ્વતંત્ર વેલનેસ પ્રોફેશનલ છું. સ્વસ્થ અને સંતુલિત જીવન તરફની મારી યાત્રા રોજિંદા નાના બદલાવથી શરૂ થઈ — અને મેં જે શીખ્યો તે અન્યોને શેર કરવા પ્રેરણા મળી.",
     aboutP2:
       "મારું માનવું છે કે વેલનેસ ઝડપી ઉકેલો અથવા સંપૂર્ણતા વિશે નથી. તે પોષણ, પાણી, હલનચલન અને આરામ વિશે સરળ, ટકાઉ ટેવો બનાવવા વિશે છે જે વ્યસ્ત જીવનમાં પણ ફેકાઈ શકે.",
     aboutP3:
@@ -181,7 +183,7 @@ const translations = {
       "કોઈ પ્રશ્ન છે અથવા વધુ જાણવું છે? નીચે તમારી માહિતી મોકલો અથવા સીધા વોટ્સએપ પર મેસેજ કરો. હું સામાન્ય રીતે ગુજરાતી, હિન્દી કે અંગ્રેજીમાં જવાબ આપું છું.",
     contactWhatsappLabel: "વોટ્સએપ",
     contactInstagramLabel: "ઇન્સ્ટાગ્રામ",
-    contactInstagramLink: "@your_instagram",
+    contactInstagramLink: "@health_goals01",
     contactFacebookLabel: "ફેસબુક",
     contactFacebookLink: "તમારું ફેસબુક પેજ",
     contactWhatsappBtn: "વોટ્સએપ પર ચેટ કરો",
@@ -199,25 +201,23 @@ const translations = {
     fieldLanguageHi: "હિન્દી",
     fieldLanguageEn: "અંગ્રેજી",
     fieldErrorLanguage: "કૃપા કરીને ભાષા પસંદ કરો.",
-    fieldInterest: "રસનું ક્ષેત્ર",
-    fieldInterestPlaceholder: "ક્ષેત્ર પસંદ કરો",
-    fieldInterest1: "સંતુલિત પોષણ",
-    fieldInterest2: "રોજિંદું પાણી",
-    fieldInterest3: "સ્વસ્થ જીવનશૈલી ટેવો",
-    fieldInterest4: "શારીરિક પ્રવૃત્તિ",
-    fieldInterest5: "સામાન્ય વેલનેસ",
-    fieldErrorInterest: "કૃપા કરીને રસનું ક્ષેત્ર પસંદ કરો.",
-    fieldMessage: "સંદેશ",
-    fieldMessagePh: "ટૂંકમાં લખો કે હું કેવી રીતે મદદ કરી શકું…",
-    fieldErrorMessage: "કૃપા કરીને ટૂંકો સંદેશ લખો.",
+    fieldMessage: "તમારી સ્વાસ્થ્ય સમસ્યા લખો",
+    fieldMessagePh: "તમારી સ્વાસ્થ્ય સમસ્યા ટૂંકમાં લખો…",
     privacyNotice:
-      "🔒 તમારી વિગતો આ વેબસાઇટ પર સંગ્રહિત થતી નથી. સબમિટ કરવાથી વોટ્સએપ ખૂલે છે જ્યાં તમારી માહિતી પહેલેથી લખેલી હોય છે — તમે સીધા મને મોકલી શકો. કોઈ વ્યક્તિ સાથે શેર થતું નથી.",
+      "🔒 તમારી પૂછપરછ ફોલો-અપ માટે સુરક્ષિત રીતે સાચવવામાં આવે છે અને તમારી વિગતો સાથે વોટ્સએપ ખૂલે છે જેથી તમે મને સીધો મેસેજ કરી શકો.",
     formSubmit: "વોટ્સએપ પર મોકલો",
-    formSuccess: "તમારી પૂછપરછ સાથે વોટ્સએપ ખૂલી રહ્યું છે — ફક્ત મોકલવાનું દબાવો!",
+    formSubmitting: "મોકલી રહ્યા છીએ…",
+    formSuccess:
+      "પૂછપરછ સાચવવામાં આવી! તમારી વિગતો સાથે વોટ્સએપ ખૂલી રહ્યું છે — ફક્ત મોકલવાનું દબાવો!",
+    formSuccessPopupBlocked:
+      "પૂછપરછ સાચવવામાં આવી! બ્રાઉઝરે વોટ્સએપ પૉપ-અપ રોક્યું છે — વોટ્સએપ ખોલવા નીચે ક્લિક કરો:",
+    formSaveError:
+      "હાલમાં પૂછપરછ Google Sheets માં સાચવી શકાઈ નથી. તમારી વિગતો ફોર્મમાં સુરક્ષિત છે — ફરી પ્રયાસ કરો અથવા વોટ્સએપ પર મોકલવા નીચે ક્લિક કરો:",
+    formFallbackWhatsapp: "વોટ્સએપ ખોલો",
     langSelectorLabel: "ભાષા પસંદગી",
     openMenu: "મેનુ ખોલો",
     closeMenu: "મેનુ બંધ કરો",
-    aboutPhotoNote: "🪴 [માલિકનો ફોટો — આ સ્થાનધારક ચિત્ર બદલો]",
+    aboutPhotoNote: "🪴 [માલિકનો ફોટો — અહીં વૃંદાનો ફોટો ઉમેરો]",
 
     footerTagline: "સ્વસ્થ જીવન તરફ નાના પગલાં.",
     footerNavTitle: "શોધો",
@@ -228,12 +228,12 @@ const translations = {
     footerDisclaimer:
       "સૂચના: આ વેબસાઇટ પરની સામગ્રી માત્ર સામાન્ય વેલનેસ શિક્ષણ માટે છે, તબીબી સલાહ નથી. તમારા સ્વાસ્થ્ય વિશે લાયક આરોગ્ય વ્યાવસાયિકની સલાહ લો.",
     footerCopy:
-      "© 2026 વેલનેસ વિથ કૃપા · સ્વતંત્ર વેલનેસ પ્રોફેશનલ · સર્વ હક્ક સ્વાધીન.",
+      "© 2026 વેલनेस વિથ વૃંદા · સ્વતંત્ર વેલનેસ પ્રોફેશનલ · સર્વ હક્ક સ્વાધીન.",
   },
 
   hi: {
     skipLink: "मुख्य सामग्री पर जाएँ",
-    brand: "वेलनेस विद कृपा",
+    brand: "वेलनेस विद वृंदा",
     navHome: "होम",
     navAbout: "परिचय",
     navWellness: "वेलनेस जागरूकता",
@@ -249,9 +249,10 @@ const translations = {
 
     aboutEyebrow: "मेरे बारे में",
     aboutTitle: "आपकी वेलनेस यात्रा मायने रखती है।",
-    aboutPhotoAlt: "[स्वामी का फोटो — व्यक्तिगत फोटो से बदलें]",
+    aboutPhotoAlt: "वृंदा के फोटो के लिए स्थानधारक",
+    aboutPhotoPlaceholder: "फोटो जल्द ही जोड़ा जाएगा",
     aboutP1:
-      "नमस्ते! मैं कृपा, भारत में एक स्वतंत्र वेलनेस प्रोफेशनल हूँ। स्वस्थ और संतुलित जीवन की मेरी यात्रा छोटे-छोटे रोज़मर्रा के बदलावों से शुरू हुई — और यही मुझे जो सीखा, वह दूसरों के साथ साझा करने के लिए प्रेरित किया।",
+      "नमस्ते! मैं वृंदा, भारत में एक स्वतंत्र वेलनेस प्रोफेशनल हूँ। स्वस्थ और संतुलित जीवन की मेरी यात्रा छोटे-छोटे रोज़मर्रा के बदलावों से शुरू हुई — और यही मुझे जो सीखा, वह दूसरों के साथ साझा करने के लिए प्रेरित किया।",
     aboutP2:
       "मेरा मानना है कि वेलनेस किसी त्वरित उपाय या पूर्णता के बारे में नहीं है। यह पोषण, पानी, गतिविधि और आराम के इर्द-गिर्द सरल, टिकाऊ आदतें बनाने के बारे में है जो व्यस्त जीवन में भी फिट हो जाएँ।",
     aboutP3:
@@ -288,7 +289,7 @@ const translations = {
       "कोई सवाल है या और जानना चाहते हैं? नीचे अपनी जानकारी भेजें या सीधे व्हाट्सएप पर मैसेज करें। मैं आमतौर पर गुजराती, हिंदी या अंग्रेज़ी में जवाब देती हूँ।",
     contactWhatsappLabel: "व्हाट्सएप",
     contactInstagramLabel: "इंस्टाग्राम",
-    contactInstagramLink: "@your_instagram",
+    contactInstagramLink: "@health_goals01",
     contactFacebookLabel: "फेसबुक",
     contactFacebookLink: "आपका फेसबुक पेज",
     contactWhatsappBtn: "व्हाट्सएप पर चैट करें",
@@ -306,25 +307,23 @@ const translations = {
     fieldLanguageHi: "हिंदी",
     fieldLanguageEn: "अंग्रेज़ी",
     fieldErrorLanguage: "कृपया भाषा चुनें।",
-    fieldInterest: "रुचि का क्षेत्र",
-    fieldInterestPlaceholder: "क्षेत्र चुनें",
-    fieldInterest1: "संतुलित पोषण",
-    fieldInterest2: "रोज़ पानी",
-    fieldInterest3: "स्वस्थ जीवनशैली की आदतें",
-    fieldInterest4: "शारीरिक गतिविधि",
-    fieldInterest5: "सामान्य वेलनेस",
-    fieldErrorInterest: "कृपया रुचि का क्षेत्र चुनें।",
-    fieldMessage: "संदेश",
-    fieldMessagePh: "संक्षेप में लिखें कि मैं कैसे मदद कर सकती हूँ…",
-    fieldErrorMessage: "कृपया छोटा संदेश लिखें।",
+    fieldMessage: "अपनी स्वास्थ्य समस्या लिखें",
+    fieldMessagePh: "अपनी स्वास्थ्य समस्या संक्षेप में लिखें…",
     privacyNotice:
-      "🔒 आपकी जानकारी इस वेबसाइट पर संग्रहीत नहीं होती। सबमिट करने पर व्हाट्सएप खुलता है जहाँ आपकी जानकारी पहले से लिखी होती है — आप सीधे मुझे भेज सकते हैं। किसी और के साथ साझा नहीं होती।",
+      "🔒 आपकी पूछताछ फॉलो-अप के लिए सुरक्षित रूप से सहेजी जाती है और आपकी जानकारी के साथ व्हाट्सएप खुलता है ताकि आप मुझे सीधे संदेश भेज सकें।",
     formSubmit: "व्हाट्सएप पर भेजें",
-    formSuccess: "आपकी पूछताछ के साथ व्हाट्सएप खुल रहा है — बस भेजें दबाएँ!",
+    formSubmitting: "भेज रहे हैं…",
+    formSuccess:
+      "पूछताछ सहेज ली गई! आपकी जानकारी के साथ व्हाट्सएप खुल रहा है — बस भेजें दबाएँ!",
+    formSuccessPopupBlocked:
+      "पूछताछ सहेज ली गई! ब्राउज़र ने व्हाट्सएप पॉप-अप रोक दिया — व्हाट्सएप खोलने के लिए नीचे क्लिक करें:",
+    formSaveError:
+      "अभी आपकी पूछताछ Google Sheets में सहेजी नहीं जा सकी। आपकी जानकारी फॉर्म में मौजूद है — कृपया पुनः प्रयास करें या नीचे क्लिक करके व्हाट्सएप पर भेजें:",
+    formFallbackWhatsapp: "व्हाट्सएप खोलें",
     langSelectorLabel: "भाषा चयनकर्ता",
     openMenu: "मेन्यू खोलें",
     closeMenu: "मेन्यू बंद करें",
-    aboutPhotoNote: "🪴 [स्वामी का फोटो — यह स्थानधारक चित्र बदलें]",
+    aboutPhotoNote: "🪴 [स्वामी का फोटो — यहाँ वृंदा का फोटो जोड़ें]",
 
     footerTagline: "स्वस्थ जीवन की ओर छोटे कदम।",
     footerNavTitle: "देखें",
@@ -335,7 +334,7 @@ const translations = {
     footerDisclaimer:
       "सूचना: इस वेबसाइट की सामग्री केवल सामान्य वेलनेस शिक्षा के लिए है, चिकित्सकीय सलाह नहीं। अपने स्वास्थ्य के बारे में योग्य स्वास्थ्य पेशेवर से सलाह लें।",
     footerCopy:
-      "© 2026 वेलनेस विथ कृपा · स्वतंत्र वेलनेस प्रोफेशनल · सर्वाधिकार सुरक्षित।",
+      "© 2026 वेलनेस विद वृंदा · स्वतंत्र वेलनेस प्रोफेशनल · सर्वाधिकार सुरक्षित।",
   },
 };
 
@@ -351,6 +350,10 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang === "gu" ? "gu" : lang === "hi" ? "hi" : "en";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (el.id === "formSubmitBtn" && isSubmitting) {
+      el.textContent = dict.formSubmitting;
+      return;
+    }
     const key = el.getAttribute("data-i18n");
     if (dict[key] !== undefined) el.textContent = dict[key];
   });
@@ -383,14 +386,6 @@ langButtons.forEach((btn) =>
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang))
 );
 
-/* Restore last chosen language */
-try {
-  const saved = localStorage.getItem("preferred-lang");
-  if (saved && translations[saved]) applyLanguage(saved);
-} catch {
-  /* ignore */
-}
-
 /*
    Centralized WhatsApp links: every wa.me link in the page is rebuilt from
    WHATSAPP_NUMBER, so the number only needs editing in one place.
@@ -413,6 +408,15 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 let currentLang = "en";
+let isSubmitting = false;
+
+/* Restore last chosen language */
+try {
+  const saved = localStorage.getItem("preferred-lang");
+  if (saved && translations[saved]) applyLanguage(saved);
+} catch {
+  /* ignore */
+}
 
 navToggle.addEventListener("click", () => {
   const open = siteNav.classList.toggle("open");
@@ -452,10 +456,11 @@ if ("IntersectionObserver" in window) {
 }
 
 /* ------------------------------------------------------------
-   6. ENQUIRY FORM → WHATSAPP (no data stored anywhere)
+   6. ENQUIRY FORM → GOOGLE SHEETS + WHATSAPP
    ------------------------------------------------------------ */
 const form = document.getElementById("enquiryForm");
 const formStatus = document.getElementById("formStatus");
+const submitBtn = document.getElementById("formSubmitBtn");
 
 function setError(inputId, errorId, show) {
   document.getElementById(inputId).setAttribute("aria-invalid", show ? "true" : "false");
@@ -469,69 +474,195 @@ function validateField(inputId, errorId, validate) {
   return ok;
 }
 
-function nameOK(v) { return v.length >= 2; }
-function mobileOK(v) { return /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")); }
-function selectOK(v) { return v !== ""; }
-function messageOK(v) { return v.length >= 3; }
+function normalizeMobile(raw) {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return digits.slice(1);
+  }
+  return digits;
+}
 
-form.addEventListener("submit", (event) => {
+function nameOK(v) { return v.length >= 2; }
+function mobileOK(v) { return /^[6-9]\d{9}$/.test(normalizeMobile(v)); }
+function selectOK(v) { return v !== ""; }
+
+function setSubmittingState(submitting) {
+  isSubmitting = submitting;
+  const dict = translations[currentLang] || translations.en;
+  if (submitBtn) {
+    submitBtn.disabled = submitting;
+    submitBtn.setAttribute("aria-busy", String(submitting));
+    submitBtn.textContent = submitting ? dict.formSubmitting : dict.formSubmit;
+  }
+}
+
+function showFormStatus(message, { isError = false, whatsappUrl = "" } = {}) {
+  formStatus.textContent = "";
+  formStatus.classList.toggle("error", isError);
+  formStatus.classList.add("visible");
+
+  const textEl = document.createElement("span");
+  textEl.textContent = message;
+  formStatus.appendChild(textEl);
+
+  if (whatsappUrl) {
+    formStatus.appendChild(document.createElement("br"));
+    const link = document.createElement("a");
+    link.className = "form-status-link";
+    link.href = whatsappUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    const dict = translations[currentLang] || translations.en;
+    link.textContent = dict.formFallbackWhatsapp || "Open WhatsApp";
+    formStatus.appendChild(link);
+  }
+}
+
+function clearFormStatus() {
+  formStatus.textContent = "";
+  formStatus.classList.remove("visible", "error");
+}
+
+function isGoogleScriptConfigured() {
+  return (
+    typeof GOOGLE_SCRIPT_URL === "string" &&
+    GOOGLE_SCRIPT_URL.startsWith("https://") &&
+    !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")
+  );
+}
+
+async function saveEnquiryToSheet(payload) {
+  if (!isGoogleScriptConfigured()) {
+    throw new Error("Google Apps Script URL is not configured.");
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    // Use text/plain;charset=utf-8 so the browser sends a simple CORS POST
+    // without an OPTIONS preflight (Apps Script Web Apps do not handle OPTIONS).
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Apps Script returned HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    if (
+      !result ||
+      (result.status !== "success" && result.result !== "success" && result.ok !== true)
+    ) {
+      throw new Error((result && result.message) || "Unexpected Apps Script response.");
+    }
+
+    return result;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+function buildWhatsAppUrl({ fullName, mobileNumber, language, message }) {
+  const lines = [
+    `Hello ${OWNER_NAME}! I have an enquiry:`,
+    "",
+    `Full Name: ${fullName}`,
+    `Mobile: ${mobileNumber}`,
+    `Preferred Language: ${language}`,
+  ];
+  if (message) lines.push(`Health Problem: ${message}`);
+  const text = lines.join("\n");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (isSubmitting) return;
 
   const fullName = document.getElementById("fullName").value.trim();
-  const mobile = document.getElementById("mobile").value.trim();
+  const rawMobile = document.getElementById("mobile").value.trim();
   const language = document.getElementById("language").value;
-  const interest = document.getElementById("interest").value;
+  const areaOfInterest = document.getElementById("interest")?.value || "";
   const message = document.getElementById("message").value.trim();
 
   const checks = [
     validateField("fullName", "fullNameError", nameOK),
     validateField("mobile", "mobileError", mobileOK),
     validateField("language", "languageError", selectOK),
-    validateField("interest", "interestError", selectOK),
-    validateField("message", "messageError", messageOK),
   ];
 
   if (checks.includes(false)) {
     const firstInvalid = form.querySelector('[aria-invalid="true"]');
     if (firstInvalid) firstInvalid.focus();
-    formStatus.textContent = "";
-    formStatus.classList.remove("visible");
+    clearFormStatus();
     return;
   }
 
-  const text = [
-    `Hello ${OWNER_NAME}! I have an enquiry:`,
-    "",
-    `Full Name: ${fullName}`,
-    `Mobile: ${mobile}`,
-    `Preferred Language: ${language}`,
-    `Area of Interest: ${interest}`,
-    `Message: ${message}`,
-  ].join("\n");
+  const normalizedMobile = normalizeMobile(rawMobile);
+  const payload = {
+    timestamp: new Date().toISOString(),
+    customerName: fullName,
+    mobileNumber: normalizedMobile,
+    preferredLanguage: language,
+    areaOfInterest,
+    message,
+    leadSource: LEAD_SOURCE,
+  };
 
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener");
+  const whatsappUrl = buildWhatsAppUrl({
+    fullName,
+    mobileNumber: normalizedMobile,
+    language,
+    message,
+  });
 
-  formStatus.textContent =
-    translations[currentLang].formSuccess ||
-    "Opening WhatsApp with your enquiry pre-filled — just press send!";
-  formStatus.classList.remove("error");
-  formStatus.classList.add("visible");
-  form.reset();
+  const dict = translations[currentLang] || translations.en;
+  clearFormStatus();
+  setSubmittingState(true);
+
+  try {
+    await saveEnquiryToSheet(payload);
+
+    form.reset();
+    ["fullName", "mobile", "language"].forEach((id) => {
+      document.getElementById(id).setAttribute("aria-invalid", "false");
+    });
+
+    const waWindow = window.open(whatsappUrl, "_blank", "noopener");
+    if (waWindow) {
+      showFormStatus(dict.formSuccess);
+    } else {
+      showFormStatus(dict.formSuccessPopupBlocked, { whatsappUrl });
+    }
+  } catch (error) {
+    console.error("Enquiry save failed:", error);
+    showFormStatus(dict.formSaveError, { isError: true, whatsappUrl });
+  } finally {
+    setSubmittingState(false);
+  }
 });
 
 /* Live re-validation once a field was marked invalid */
-["fullName", "mobile", "message"].forEach((id) => {
+["fullName", "mobile"].forEach((id) => {
   document.getElementById(id).addEventListener("input", (e) => {
     if (e.target.getAttribute("aria-invalid") === "true") {
       const errorId = `${id}Error`;
-      const validate = { fullName: nameOK, mobile: mobileOK, message: messageOK }[id];
+      const validate = { fullName: nameOK, mobile: mobileOK }[id];
       setError(id, errorId, !validate(e.target.value.trim()));
     }
   });
 });
 
-["language", "interest"].forEach((id) => {
+["language"].forEach((id) => {
   document.getElementById(id).addEventListener("change", () => {
     if (document.getElementById(id).getAttribute("aria-invalid") === "true") {
       setError(id, `${id}Error`, !selectOK(document.getElementById(id).value));

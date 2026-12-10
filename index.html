@@ -5,21 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Wellness with Krupa — practical guidance on balanced nutrition, daily hydration, healthy habits and everyday self-care. Small steps towards a healthier lifestyle. Educational content only, not medical advice."
+      content="Explore wellness awareness, healthy lifestyle habits, and connect with Vrunda for personal wellness enquiries."
     />
-    <meta name="theme-color" content="#f7f4ec" />
-    <title>Wellness with Krupa | Small Steps Towards a Healthier Lifestyle</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%3F%3C/text%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#2c4231" />
+    <title>Wellness with Vrunda | Small Steps Towards a Healthier Lifestyle</title>
+    <link rel="icon" href="favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+    <link rel="stylesheet" href="src/css/style.css" />
+
+    <!-- Open Graph / Social Sharing Metadata (replace REPLACE_WITH_YOUR_DOMAIN with your deployed HTTPS domain; local file: public/images/og-wellness-vrunda.png -> images/og-wellness-vrunda.png) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Wellness with Vrunda" />
+    <meta
+      property="og:description"
+      content="Small Steps Towards a Healthier Lifestyle. Explore wellness awareness and healthy lifestyle guidance."
+    />
+    <meta property="og:image" content="https://REPLACE_WITH_YOUR_DOMAIN/images/og-wellness-vrunda.png" />
+    <meta property="og:image:alt" content="Wellness with Vrunda branded wellness banner" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wellness with Vrunda" />
+    <meta name="twitter:description" content="Small Steps Towards a Healthier Lifestyle." />
+    <meta name="twitter:image" content="https://REPLACE_WITH_YOUR_DOMAIN/images/og-wellness-vrunda.png" />
+    <meta name="twitter:image:alt" content="Wellness with Vrunda branded wellness banner" />
   </head>
   <body>
     <a class="skip-link" href="#home" data-i18n="skipLink">Skip to main content</a>
@@ -29,7 +48,7 @@
       <div class="container nav-wrap">
         <a class="brand" href="#home">
           <span class="brand-mark" aria-hidden="true">🌿</span>
-          <span class="brand-text" data-i18n="brand">Wellness with Krupa</span>
+          <span class="brand-text" data-i18n="brand">Wellness with Vrunda</span>
         </a>
 
         <nav class="site-nav" id="siteNav" aria-label="Main navigation">
@@ -41,7 +60,7 @@
           </ul>
           <a
             class="btn btn-whatsapp nav-cta js-whatsapp-link"
-            href="https://wa.me/91XXXXXXXXXX"
+            href="https://wa.me/919898815724"
             target="_blank"
             rel="noopener"
           >
@@ -103,20 +122,31 @@
         <div class="container about-grid">
           <div class="about-media reveal">
             <div class="about-photo-frame">
-              <img
-                src="https://images.pexels.com/photos/38982379/pexels-photo-38982379.jpeg?auto=compress&cs=tinysrgb&w=800"
-                alt="[OWNER PHOTO — replace with a personal photograph]"
-                loading="lazy"
-                data-i18n-attr="alt:aboutPhotoAlt"
-              />
+              <!--
+                OWNER PHOTOGRAPH PLACEHOLDER:
+                To add Vrunda's real photograph later:
+                1. Save the photo in `public/images/` (for example: `public/images/vrunda.jpg`).
+                2. Remove the `<div class="about-photo-placeholder">...</div>` block below.
+                3. Uncomment the `<img>` tag below and set `src` to `images/vrunda.jpg`.
+              -->
+              <!-- <img src="images/vrunda.jpg" alt="Vrunda — Wellness with Vrunda" loading="lazy" /> -->
+              <div
+                class="about-photo-placeholder"
+                role="img"
+                aria-label="Placeholder for Vrunda's photograph"
+                data-i18n-attr="aria-label:aboutPhotoAlt"
+              >
+                <span class="about-photo-placeholder-icon" aria-hidden="true">🌿</span>
+                <span class="about-photo-placeholder-text" data-i18n="aboutPhotoPlaceholder">Photograph coming soon</span>
+              </div>
             </div>
-            <p class="about-photo-note" data-i18n="aboutPhotoNote">🪴 [OWNER PHOTO — replace this placeholder image]</p>
+            <p class="about-photo-note" data-i18n="aboutPhotoNote">🪴 [OWNER PHOTO — add Vrunda's photograph here]</p>
           </div>
           <div class="about-copy">
             <p class="section-eyebrow reveal" data-i18n="aboutEyebrow">About Me</p>
             <h2 class="section-title reveal" data-i18n="aboutTitle">Your Wellness Journey Matters.</h2>
             <p class="reveal" data-i18n="aboutP1">
-              Hello! I'm Krupa, an independent wellness professional based in India. My own journey
+              Hello! I'm Vrunda, an independent wellness professional based in India. My own journey
               towards a healthier, more balanced life began with small everyday changes — and it
               inspired me to share what I learn with others.
             </p>
@@ -265,14 +295,14 @@
                 <span class="contact-icon" aria-hidden="true">💬</span>
                 <div>
                   <strong data-i18n="contactWhatsappLabel">WhatsApp</strong>
-                  <a class="contact-link" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">+91 XXXXXXXXXX</a>
+                  <a class="contact-link" href="https://wa.me/919898815724" target="_blank" rel="noopener">+91 9898815724</a>
                 </div>
               </li>
               <li>
                 <span class="contact-icon" aria-hidden="true">📸</span>
                 <div>
                   <strong data-i18n="contactInstagramLabel">Instagram</strong>
-                  <a class="contact-link" href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener" data-i18n="contactInstagramLink">@your_instagram</a>
+                  <a class="contact-link" href="https://instagram.com/health_goals01" target="_blank" rel="noopener" data-i18n="contactInstagramLink">@health_goals01</a>
                 </div>
               </li>
               <li>
@@ -284,7 +314,7 @@
               </li>
             </ul>
 
-            <a class="btn btn-whatsapp btn-lg reveal js-whatsapp-link" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">
+            <a class="btn btn-whatsapp btn-lg reveal js-whatsapp-link" href="https://wa.me/919898815724" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
               <span data-i18n="contactWhatsappBtn">Chat on WhatsApp</span>
             </a>
@@ -296,59 +326,43 @@
             <div class="form-row">
               <div class="form-field">
                 <label for="fullName" data-i18n="fieldName">Full Name</label>
-                <input type="text" id="fullName" name="fullName" autocomplete="name" required
+                <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="100" required
                   placeholder=" " aria-describedby="fullNameError" data-i18n-attr="placeholder:fieldNamePh" />
                 <p class="field-error" id="fullNameError" data-i18n="fieldErrorName">Please enter your full name.</p>
               </div>
 
               <div class="form-field">
                 <label for="mobile" data-i18n="fieldMobile">Mobile Number</label>
-                <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" required
+                <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" maxlength="20" required
                   placeholder=" " aria-describedby="mobileHint mobileError" />
                 <p class="field-hint" id="mobileHint" data-i18n="fieldMobileHint">10-digit Indian mobile number</p>
                 <p class="field-error" id="mobileError" data-i18n="fieldErrorMobile">Please enter a valid 10-digit mobile number.</p>
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-field">
-                <label for="language" data-i18n="fieldLanguage">Preferred Language</label>
-                <select id="language" name="language" required aria-describedby="languageError">
-                  <option value="" disabled selected data-i18n="fieldLanguagePlaceholder">Select language</option>
-                  <option value="Gujarati" data-i18n="fieldLanguageGu">Gujarati</option>
-                  <option value="Hindi" data-i18n="fieldLanguageHi">Hindi</option>
-                  <option value="English" data-i18n="fieldLanguageEn">English</option>
-                </select>
-                <p class="field-error" id="languageError" data-i18n="fieldErrorLanguage">Please choose a language.</p>
-              </div>
-
-              <div class="form-field">
-                <label for="interest" data-i18n="fieldInterest">Area of Interest</label>
-                <select id="interest" name="interest" required aria-describedby="interestError">
-                  <option value="" disabled selected data-i18n="fieldInterestPlaceholder">Select an area</option>
-                  <option value="Balanced Nutrition" data-i18n="fieldInterest1">Balanced Nutrition</option>
-                  <option value="Daily Hydration" data-i18n="fieldInterest2">Daily Hydration</option>
-                  <option value="Healthy Lifestyle Habits" data-i18n="fieldInterest3">Healthy Lifestyle Habits</option>
-                  <option value="Physical Activity" data-i18n="fieldInterest4">Physical Activity</option>
-                  <option value="General Wellness" data-i18n="fieldInterest5">General Wellness</option>
-                </select>
-                <p class="field-error" id="interestError" data-i18n="fieldErrorInterest">Please choose an area of interest.</p>
-              </div>
+            <div class="form-field">
+              <label for="language" data-i18n="fieldLanguage">Preferred Language</label>
+              <select id="language" name="language" required aria-describedby="languageError">
+                <option value="" disabled selected data-i18n="fieldLanguagePlaceholder">Select language</option>
+                <option value="Gujarati" data-i18n="fieldLanguageGu">Gujarati</option>
+                <option value="Hindi" data-i18n="fieldLanguageHi">Hindi</option>
+                <option value="English" data-i18n="fieldLanguageEn">English</option>
+              </select>
+              <p class="field-error" id="languageError" data-i18n="fieldErrorLanguage">Please choose a language.</p>
             </div>
 
             <div class="form-field">
-              <label for="message" data-i18n="fieldMessage">Message</label>
-              <textarea id="message" name="message" rows="4" required placeholder=" "
-                aria-describedby="messageError" data-i18n-attr="placeholder:fieldMessagePh"></textarea>
-              <p class="field-error" id="messageError" data-i18n="fieldErrorMessage">Please write a short message.</p>
+              <label for="message" data-i18n="fieldMessage">Write your health problem</label>
+              <textarea id="message" name="message" rows="4" maxlength="1000" placeholder=" "
+                data-i18n-attr="placeholder:fieldMessagePh"></textarea>
             </div>
 
             <p class="privacy-notice" data-i18n="privacyNotice">
-              🔒 Your details are not stored on this website. Submitting opens WhatsApp with your
-              information pre-filled so you can send it directly to me. Nothing is shared with anyone else.
+              🔒 Your enquiry is saved securely for follow-up and opens WhatsApp with your details
+              pre-filled so you can message me directly.
             </p>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="formSubmit">
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="formSubmitBtn" data-i18n="formSubmit">
               Send via WhatsApp
             </button>
 
@@ -362,7 +376,7 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <p class="footer-logo">🌿 <span data-i18n="brand">Wellness with Krupa</span></p>
+          <p class="footer-logo">🌿 <span data-i18n="brand">Wellness with Vrunda</span></p>
           <p class="footer-tagline" data-i18n="footerTagline">
             Small steps towards a healthier lifestyle.
           </p>
@@ -382,9 +396,9 @@
           <h4 data-i18n="footerSocialTitle">Connect</h4>
           <ul>
             <li>
-              <a class="js-whatsapp-link" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" data-i18n="footerWhatsapp">WhatsApp</a>
+              <a class="js-whatsapp-link" href="https://wa.me/919898815724" target="_blank" rel="noopener" data-i18n="footerWhatsapp">WhatsApp</a>
             </li>
-            <li><a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener" data-i18n="footerInstagram">Instagram</a></li>
+            <li><a href="https://instagram.com/health_goals01" target="_blank" rel="noopener" data-i18n="footerInstagram">Instagram</a></li>
             <li><a href="https://facebook.com/YOUR_FACEBOOK" target="_blank" rel="noopener" data-i18n="footerFacebook">Facebook</a></li>
           </ul>
         </div>
@@ -396,11 +410,11 @@
           medical advice. Please consult a qualified healthcare professional regarding your health.
         </p>
         <p class="footer-copy" data-i18n="footerCopy">
-          © 2026 Wellness with Krupa · Independent wellness professional · All rights reserved.
+          © 2026 Wellness with Vrunda · Independent wellness professional · All rights reserved.
         </p>
       </div>
     </footer>
 
-    <script type="module" src="script.js"></script>
+    <script type="module" src="src/js/script.js"></script>
   </body>
 </html>
