@@ -1,0 +1,504 @@
+/* ============================================================
+   Wellness with Krupa — script.js
+   No data is stored anywhere. The enquiry form simply opens
+   WhatsApp with a pre-filled message.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. EDITABLE SETTINGS
+   ------------------------------------------------------------ */
+const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // ← country code + mobile number, digits only
+const OWNER_NAME = "Krupa"; // ← used in the WhatsApp message greeting
+
+/* ------------------------------------------------------------
+   2. TRANSLATIONS (EN / GU / HI)
+   ------------------------------------------------------------ */
+const translations = {
+  en: {
+    skipLink: "Skip to main content",
+    brand: "Wellness with Krupa",
+    navHome: "Home",
+    navAbout: "About",
+    navWellness: "Wellness Awareness",
+    navContact: "Contact",
+    navWhatsapp: "WhatsApp",
+
+    heroEyebrow: "Wellness · Nutrition · Balance",
+    heroTitle: "Small Steps Towards a Healthier Lifestyle.",
+    heroText:
+      "Welcome! I share simple, everyday guidance on balanced nutrition, healthy habits and mindful living — one small step at a time.",
+    heroCtaPrimary: "Let's Connect",
+    heroCtaSecondary: "Explore Wellness",
+
+    aboutEyebrow: "About Me",
+    aboutTitle: "Your Wellness Journey Matters.",
+    aboutPhotoAlt: "[OWNER PHOTO — replace with a personal photograph]",
+    aboutP1:
+      "Hello! I'm Krupa, an independent wellness professional based in India. My own journey towards a healthier, more balanced life began with small everyday changes — and it inspired me to share what I learn with others.",
+    aboutP2:
+      "I believe wellness isn't about quick fixes or perfection. It's about building simple, sustainable habits around nutrition, hydration, movement and rest that fit into real, busy lives.",
+    aboutP3:
+      "Through this page I share general wellness awareness and healthy lifestyle education. I speak Gujarati, Hindi and English, and I'd love to hear from you.",
+    aboutValue1: "🥗 Balanced Nutrition",
+    aboutValue2: "💧 Daily Hydration",
+    aboutValue3: "🚶 Everyday Movement",
+    aboutValue4: "🌱 Consistency",
+
+    wellnessEyebrow: "Wellness Awareness",
+    wellnessTitle: "Everyday Habits, Lifelong Benefits.",
+    wellnessIntro:
+      "Simple areas to focus on — small, consistent choices that add up over time.",
+    card1Title: "Balanced Nutrition",
+    card1Text:
+      "Aim for variety — colourful vegetables, whole grains, proteins and healthy fats. Home-cooked meals make it easier to know exactly what's on your plate.",
+    card2Title: "Daily Hydration",
+    card2Text:
+      "Water supports energy, focus and digestion. Keep a bottle nearby and sip through the day — small, regular sips add up.",
+    card3Title: "Healthy Lifestyle Habits",
+    card3Text:
+      "Regular sleep, mindful mornings and limited screen time before bed all help you feel more balanced and energised.",
+    card4Title: "Physical Activity",
+    card4Text:
+      "Movement doesn't need to be complicated. A daily walk, stretching, or dancing to your favourite music all count.",
+    card5Title: "Consistency & Self-Care",
+    card5Text:
+      "Progress comes from small steps repeated often. Be patient and kind with yourself — rest and reflection are part of wellness too.",
+    wellnessNote:
+      "This information is general wellness education, not medical advice. Please consult a qualified healthcare professional for personal health concerns.",
+
+    contactEyebrow: "Get in Touch",
+    contactTitle: "Let's Start a Conversation.",
+    contactText:
+      "Have a question or want to know more? Send an enquiry below or message me directly on WhatsApp. I usually respond in Gujarati, Hindi or English.",
+    contactWhatsappLabel: "WhatsApp",
+    contactInstagramLabel: "Instagram",
+    contactInstagramLink: "@your_instagram",
+    contactFacebookLabel: "Facebook",
+    contactFacebookLink: "Your Facebook Page",
+    contactWhatsappBtn: "Chat on WhatsApp",
+
+    formTitle: "Send an Enquiry",
+    fieldName: "Full Name",
+    fieldNamePh: "Your full name",
+    fieldErrorName: "Please enter your full name.",
+    fieldMobile: "Mobile Number",
+    fieldMobileHint: "10-digit Indian mobile number",
+    fieldErrorMobile: "Please enter a valid 10-digit mobile number.",
+    fieldLanguage: "Preferred Language",
+    fieldLanguagePlaceholder: "Select language",
+    fieldLanguageGu: "Gujarati",
+    fieldLanguageHi: "Hindi",
+    fieldLanguageEn: "English",
+    fieldErrorLanguage: "Please choose a language.",
+    fieldInterest: "Area of Interest",
+    fieldInterestPlaceholder: "Select an area",
+    fieldInterest1: "Balanced Nutrition",
+    fieldInterest2: "Daily Hydration",
+    fieldInterest3: "Healthy Lifestyle Habits",
+    fieldInterest4: "Physical Activity",
+    fieldInterest5: "General Wellness",
+    fieldErrorInterest: "Please choose an area of interest.",
+    fieldMessage: "Message",
+    fieldMessagePh: "Tell me briefly how I can help…",
+    fieldErrorMessage: "Please write a short message.",
+    privacyNotice:
+      "🔒 Your details are not stored on this website. Submitting opens WhatsApp with your information pre-filled so you can send it directly to me. Nothing is shared with anyone else.",
+    formSubmit: "Send via WhatsApp",
+
+    footerTagline: "Small steps towards a healthier lifestyle.",
+    footerNavTitle: "Explore",
+    footerSocialTitle: "Connect",
+    footerWhatsapp: "WhatsApp",
+    footerInstagram: "Instagram",
+    footerFacebook: "Facebook",
+    footerDisclaimer:
+      "Disclaimer: The content on this website is for general wellness education only and is not medical advice. Please consult a qualified healthcare professional regarding your health.",
+    footerCopy:
+      "© 2026 Wellness with Krupa · Independent wellness professional · All rights reserved.",
+  },
+
+  gu: {
+    skipLink: "મુખ્ય સામગ્રી પર જાઓ",
+    brand: "વેલનેસ વિથ કૃપા",
+    navHome: "હોમ",
+    navAbout: "મારા વિશે",
+    navWellness: "વેલનેસ જાગૃતિ",
+    navContact: "સંપર્ક",
+    navWhatsapp: "વોટ્સએપ",
+
+    heroEyebrow: "વેલનેસ · પોષણ · સંતુલન",
+    heroTitle: "સ્વસ્થ જીવન તરફ નાના પગલાં.",
+    heroText:
+      "આવકાર! હું સંતુલિત પોષણ, સારી ટેવો અને સભાન જીવન વિશે સરળ, રોજિંદી માર્ગદર્શન શેર કરું છું — એક સમયે એક નાનું પગલું.",
+    heroCtaPrimary: "ચાલો જોડાઈએ",
+    heroCtaSecondary: "વેલનેસ શોધો",
+
+    aboutEyebrow: "મારા વિશે",
+    aboutTitle: "તમારી વેલનેસ યાત્રા મહત્વપૂર્ણ છે.",
+    aboutPhotoAlt: "[માલિકનો ફોટો — વ્યક્તિગત ફોટો સાથે બદલો]",
+    aboutP1:
+      "નમસ્તે! હું કૃપા, ભારતમાં સ્વતંત્ર વેલનેસ પ્રોફેશનલ છું. સ્વસ્થ અને સંતુલિત જીવન તરફની મારી યાત્રા રોજિંદા નાના બદલાવથી શરૂ થઈ — અને મેં જે શીખ્યો તે અન્યોને શેર કરવા પ્રેરણા મળી.",
+    aboutP2:
+      "મારું માનવું છે કે વેલનેસ ઝડપી ઉકેલો અથવા સંપૂર્ણતા વિશે નથી. તે પોષણ, પાણી, હલનચલન અને આરામ વિશે સરળ, ટકાઉ ટેવો બનાવવા વિશે છે જે વ્યસ્ત જીવનમાં પણ ફેકાઈ શકે.",
+    aboutP3:
+      "આ પેજ પર હું સામાન્ય વેલનેસ જાગૃતિ અને સ્વસ્થ જીવનશૈલીનું શિક્ષણ શેર કરું છું. હું ગુજરાતી, હિન્દી અને અંગ્રેજી બોલી શકું છું, અને તમારા સંદેશની રાહ જોઈશ.",
+    aboutValue1: "🥗 સંતુલિત પોષણ",
+    aboutValue2: "💧 રોજિંડું પાણી",
+    aboutValue3: "🚶 રોજિંદી હલનચલન",
+    aboutValue4: "🌱 નિયમિતતા",
+
+    wellnessEyebrow: "વેલનેસ જાગૃતિ",
+    wellnessTitle: "રોજિંદી ટેવો, જીવનભરના ફાયદા.",
+    wellnessIntro:
+      "ધ્યાન કેન્દ્રિત કરવાના સરળ ક્ષેત્રો — સમય સાથે ઉમેરાતા નાના, નિયમિત પ્રયાસો.",
+    card1Title: "સંતુલિત પોષણ",
+    card1Text:
+      "વૈવિધ્યપૂર્ણ ભોજન લો — રંગબેરંગી શાકભાજી, આખા અનાજ, પ્રોટીન અને સારા ચરબી. ઘરે બનાવેલું ભોજન તમારી થાળીમાં શું છે તે જાણવાનું સરળ બનાવે છે.",
+    card2Title: "રોજિંદું પાણી",
+    card2Text:
+      "પાણી ઊર્જા, એકાગ્રતા અને પાચનમાં મદદ કરે છે. બોટલ નજીક રાખો અને દિવસ દરમિયાન નાના ઘૂંટડિયા પીવાનું ચાલુ રાખો.",
+    card3Title: "સ્વસ્થ જીવનશૈલી ટેવો",
+    card3Text:
+      "નિયમિત ઊંઘ, શાંત સવાર અને સૂતા પહેલાં સ્ક્રીનનો ઓછો ઉપયોગ તમને વધુ સંતુલિત અને ઉર્જાવાન રાખવામાં મદદ કરે છે.",
+    card4Title: "શારીરિક પ્રવૃત્તિ",
+    card4Text:
+      "હલનચલન જટિલ હોવું જરૂરી નથી. રોજ ચાલવું, સ્ટ્રેચિંગ, અથવા મનપસંદ સંગીત પર ડાન્સ કરવો — બધું ચાલે.",
+    card5Title: "નિયમિતતા અને સ્વ-સંભાળ",
+    card5Text:
+      "પ્રગતિ નાના પગલાંને વારંવાર કરવાથી આવે છે. પોતાની સાથે ધીરજ અને પ્રેમ રાખો — આરામ અને ચિંતન પણ વેલનેસનો ભાગ છે.",
+    wellnessNote:
+      "આ માહિતી સામાન્ય વેલનેસ શિક્ષણ છે, તબીબી સલાહ નથી. વ્યક્તિગત સ્વાસ્થ્ય ચિંતા માટે લાયક આરોગ્ય વ્યાવસાયિકની સલાહ લો.",
+
+    contactEyebrow: "સંપર્ક કરો",
+    contactTitle: "ચાલો વાતચીત શરૂ કરીએ.",
+    contactText:
+      "કોઈ પ્રશ્ન છે અથવા વધુ જાણવું છે? નીચે તમારી માહિતી મોકલો અથવા સીધા વોટ્સએપ પર મેસેજ કરો. હું સામાન્ય રીતે ગુજરાતી, હિન્દી કે અંગ્રેજીમાં જવાબ આપું છું.",
+    contactWhatsappLabel: "વોટ્સએપ",
+    contactInstagramLabel: "ઇન્સ્ટાગ્રામ",
+    contactInstagramLink: "@your_instagram",
+    contactFacebookLabel: "ફેસબુક",
+    contactFacebookLink: "તમારું ફેસબુક પેજ",
+    contactWhatsappBtn: "વોટ્સએપ પર ચેટ કરો",
+
+    formTitle: "પૂછપરછ મોકલો",
+    fieldName: "પૂરું નામ",
+    fieldNamePh: "તમારું પૂરું નામ",
+    fieldErrorName: "કૃપા કરીને તમારું પૂરું નામ લખો.",
+    fieldMobile: "મોબાઇલ નંબર",
+    fieldMobileHint: "10 આંકડાનો ભારતીય મોબાઇલ નંબર",
+    fieldErrorMobile: "કૃપા કરીને માન્ય 10 આંકડાનો મોબાઇલ નંબર લખો.",
+    fieldLanguage: "પસંદગીની ભાષા",
+    fieldLanguagePlaceholder: "ભાષા પસંદ કરો",
+    fieldLanguageGu: "ગુજરાતી",
+    fieldLanguageHi: "હિન્દી",
+    fieldLanguageEn: "અંગ્રેજી",
+    fieldErrorLanguage: "કૃપા કરીને ભાષા પસંદ કરો.",
+    fieldInterest: "રસનું ક્ષેત્ર",
+    fieldInterestPlaceholder: "ક્ષેત્ર પસંદ કરો",
+    fieldInterest1: "સંતુલિત પોષણ",
+    fieldInterest2: "રોજિંદું પાણી",
+    fieldInterest3: "સ્વસ્થ જીવનશૈલી ટેવો",
+    fieldInterest4: "શારીરિક પ્રવૃત્તિ",
+    fieldInterest5: "સામાન્ય વેલનેસ",
+    fieldErrorInterest: "કૃપા કરીને રસનું ક્ષેત્ર પસંદ કરો.",
+    fieldMessage: "સંદેશ",
+    fieldMessagePh: "ટૂંકમાં લખો કે હું કેવી રીતે મદદ કરી શકું…",
+    fieldErrorMessage: "કૃપા કરીને ટૂંકો સંદેશ લખો.",
+    privacyNotice:
+      "🔒 તમારી વિગતો આ વેબસાઇટ પર સંગ્રહિત થતી નથી. સબમિટ કરવાથી વોટ્સએપ ખૂલે છે જ્યાં તમારી માહિતી પહેલેથી લખેલી હોય છે — તમે સીધા મને મોકલી શકો. કોઈ વ્યક્તિ સાથે શેર થતું નથી.",
+    formSubmit: "વોટ્સએપ પર મોકલો",
+
+    footerTagline: "સ્વસ્થ જીવન તરફ નાના પગલાં.",
+    footerNavTitle: "શોધો",
+    footerSocialTitle: "જોડાઓ",
+    footerWhatsapp: "વોટ્સએપ",
+    footerInstagram: "ઇન્સ્ટાગ્રામ",
+    footerFacebook: "ફેસબુક",
+    footerDisclaimer:
+      "સૂચના: આ વેબસાઇટ પરની સામગ્રી માત્ર સામાન્ય વેલનેસ શિક્ષણ માટે છે, તબીબી સલાહ નથી. તમારા સ્વાસ્થ્ય વિશે લાયક આરોગ્ય વ્યાવસાયિકની સલાહ લો.",
+    footerCopy:
+      "© 2026 વેલનેસ વિથ કૃપા · સ્વતંત્ર વેલનેસ પ્રોફેશનલ · સર્વ હક્ક સ્વાધીન.",
+  },
+
+  hi: {
+    skipLink: "मुख्य सामग्री पर जाएँ",
+    brand: "वेलनेस विद कृपा",
+    navHome: "होम",
+    navAbout: "परिचय",
+    navWellness: "वेलनेस जागरूकता",
+    navContact: "संपर्क",
+    navWhatsapp: "व्हाट्सएप",
+
+    heroEyebrow: "वेलनेस · पोषण · संतुलन",
+    heroTitle: "स्वस्थ जीवन की ओर छोटे कदम।",
+    heroText:
+      "नमस्ते! मैं संतुलित पोषण, अच्छी आदतों और सचेत जीवन के बारे में सरल, रोज़मर्रा का मार्गदर्शन साझा करती हूँ — एक बार में एक छोटा कदम।",
+    heroCtaPrimary: "आइए जुड़ें",
+    heroCtaSecondary: "वेलनेस देखें",
+
+    aboutEyebrow: "मेरे बारे में",
+    aboutTitle: "आपकी वेलनेस यात्रा मायने रखती है।",
+    aboutPhotoAlt: "[स्वामी का फोटो — व्यक्तिगत फोटो से बदलें]",
+    aboutP1:
+      "नमस्ते! मैं कृपा, भारत में एक स्वतंत्र वेलनेस प्रोफेशनल हूँ। स्वस्थ और संतुलित जीवन की मेरी यात्रा छोटे-छोटे रोज़मर्रा के बदलावों से शुरू हुई — और यही मुझे जो सीखा, वह दूसरों के साथ साझा करने के लिए प्रेरित किया।",
+    aboutP2:
+      "मेरा मानना है कि वेलनेस किसी त्वरित उपाय या पूर्णता के बारे में नहीं है। यह पोषण, पानी, गतिविधि और आराम के इर्द-गिर्द सरल, टिकाऊ आदतें बनाने के बारे में है जो व्यस्त जीवन में भी फिट हो जाएँ।",
+    aboutP3:
+      "इस पेज पर मैं सामान्य वेलनेस जागरूकता और स्वस्थ जीवनशैली की शिक्षा साझा करती हूँ। मैं गुजराती, हिंदी और अंग्रेज़ी बोल सकती हूँ, और आपके संदेश की प्रतीक्षा रहेगी।",
+    aboutValue1: "🥗 संतुलित पोषण",
+    aboutValue2: "💧 रोज़ पानी",
+    aboutValue3: "🚶 रोज़ाना गतिविधि",
+    aboutValue4: "🌱 नियमितता",
+
+    wellnessEyebrow: "वेलनेस जागरूकता",
+    wellnessTitle: "रोज़ की आदतें, जीवन भर के फायदे।",
+    wellnessIntro: "ध्यान देने के सरल क्षेत्र — छोटे, नियमित प्रयास जो समय के साथ जुड़ते हैं।",
+    card1Title: "संतुलित पोषण",
+    card1Text:
+      "विविधता अपनाएँ — रंग-बिरंगी सब्ज़ियाँ, साबुत अनाज, प्रोटीन और अच्छे वसा। घर का बना खाना यह जानना आसान बनाता है कि आपकी थाली में क्या है।",
+    card2Title: "रोज़ पानी",
+    card2Text:
+      "पानी ऊर्जा, एकाग्रता और पाचन में मदद करता है। बोतल पास रखें और दिन भर में छोटे-छोटे घूँट लेते रहें।",
+    card3Title: "स्वस्थ जीवनशैली की आदतें",
+    card3Text:
+      "नियमित नींद, शांत सुबह और सोने से पहले स्क्रीन का कम उपयोग आपको अधिक संतुलित और ऊर्जावान महसूस कराते हैं।",
+    card4Title: "शारीरिक गतिविधि",
+    card4Text:
+      "गतिविधि जटिल होने की ज़रूरत नहीं। रोज़ टहलना, स्ट्रेचिंग, या पसंदीदा संगीत पर डांस करना — सब चलता है।",
+    card5Title: "नियमितता और स्व-देखभाल",
+    card5Text:
+      "प्रगति छोटे कदमों को बार-बार उठाने से आती है। खुद पर धैर्य और दया रखें — आराम और मनन भी वेलनेस का हिस्सा हैं।",
+    wellnessNote:
+      "यह जानकारी सामान्य वेलनेस शिक्षा है, चिकित्सकीय सलाह नहीं। व्यक्तिगत स्वास्थ्य के लिए योग्य स्वास्थ्य पेशेवर से सलाह लें।",
+
+    contactEyebrow: "संपर्क करें",
+    contactTitle: "आइए बातचीत शुरू करें।",
+    contactText:
+      "कोई सवाल है या और जानना चाहते हैं? नीचे अपनी जानकारी भेजें या सीधे व्हाट्सएप पर मैसेज करें। मैं आमतौर पर गुजराती, हिंदी या अंग्रेज़ी में जवाब देती हूँ।",
+    contactWhatsappLabel: "व्हाट्सएप",
+    contactInstagramLabel: "इंस्टाग्राम",
+    contactInstagramLink: "@your_instagram",
+    contactFacebookLabel: "फेसबुक",
+    contactFacebookLink: "आपका फेसबुक पेज",
+    contactWhatsappBtn: "व्हाट्सएप पर चैट करें",
+
+    formTitle: "पूछताछ भेजें",
+    fieldName: "पूरा नाम",
+    fieldNamePh: "आपका पूरा नाम",
+    fieldErrorName: "कृपया अपना पूरा नाम लिखें।",
+    fieldMobile: "मोबाइल नंबर",
+    fieldMobileHint: "10 अंकों का भारतीय मोबाइल नंबर",
+    fieldErrorMobile: "कृपया मान्य 10 अंकों का मोबाइल नंबर लिखें।",
+    fieldLanguage: "पसंदीदा भाषा",
+    fieldLanguagePlaceholder: "भाषा चुनें",
+    fieldLanguageGu: "गुजराती",
+    fieldLanguageHi: "हिंदी",
+    fieldLanguageEn: "अंग्रेज़ी",
+    fieldErrorLanguage: "कृपया भाषा चुनें।",
+    fieldInterest: "रुचि का क्षेत्र",
+    fieldInterestPlaceholder: "क्षेत्र चुनें",
+    fieldInterest1: "संतुलित पोषण",
+    fieldInterest2: "रोज़ पानी",
+    fieldInterest3: "स्वस्थ जीवनशैली की आदतें",
+    fieldInterest4: "शारीरिक गतिविधि",
+    fieldInterest5: "सामान्य वेलनेस",
+    fieldErrorInterest: "कृपया रुचि का क्षेत्र चुनें।",
+    fieldMessage: "संदेश",
+    fieldMessagePh: "संक्षेप में लिखें कि मैं कैसे मदद कर सकती हूँ…",
+    fieldErrorMessage: "कृपया छोटा संदेश लिखें।",
+    privacyNotice:
+      "🔒 आपकी जानकारी इस वेबसाइट पर संग्रहीत नहीं होती। सबमिट करने पर व्हाट्सएप खुलता है जहाँ आपकी जानकारी पहले से लिखी होती है — आप सीधे मुझे भेज सकते हैं। किसी और के साथ साझा नहीं होती।",
+    formSubmit: "व्हाट्सएप पर भेजें",
+
+    footerTagline: "स्वस्थ जीवन की ओर छोटे कदम।",
+    footerNavTitle: "देखें",
+    footerSocialTitle: "जुड़ें",
+    footerWhatsapp: "व्हाट्सएप",
+    footerInstagram: "इंस्टाग्राम",
+    footerFacebook: "फेसबुक",
+    footerDisclaimer:
+      "सूचना: इस वेबसाइट की सामग्री केवल सामान्य वेलनेस शिक्षा के लिए है, चिकित्सकीय सलाह नहीं। अपने स्वास्थ्य के बारे में योग्य स्वास्थ्य पेशेवर से सलाह लें।",
+    footerCopy:
+      "© 2026 वेलनेस विथ कृपा · स्वतंत्र वेलनेस प्रोफेशनल · सर्वाधिकार सुरक्षित।",
+  },
+};
+
+/* ------------------------------------------------------------
+   3. LANGUAGE SWITCHING
+   ------------------------------------------------------------ */
+const langButtons = document.querySelectorAll(".lang-btn");
+
+function applyLanguage(lang) {
+  const dict = translations[lang];
+  if (!dict) return;
+
+  document.documentElement.lang = lang === "gu" ? "gu" : lang === "hi" ? "hi" : "en";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+    el.getAttribute("data-i18n-attr").split(";").forEach((pair) => {
+      const [attr, key] = pair.split(":").map((s) => s.trim());
+      if (attr && key && dict[key] !== undefined) el.setAttribute(attr, dict[key]);
+    });
+  });
+
+  langButtons.forEach((btn) =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang))
+  );
+
+  try {
+    localStorage.setItem("preferred-lang", lang);
+  } catch {
+    /* storage unavailable — language just won't persist */
+  }
+}
+
+langButtons.forEach((btn) =>
+  btn.addEventListener("click", () => applyLanguage(btn.dataset.lang))
+);
+
+/* Restore last chosen language */
+try {
+  const saved = localStorage.getItem("preferred-lang");
+  if (saved && translations[saved]) applyLanguage(saved);
+} catch {
+  /* ignore */
+}
+
+/* ------------------------------------------------------------
+   4. HEADER + MOBILE NAVIGATION
+   ------------------------------------------------------------ */
+const header = document.getElementById("siteHeader");
+const navToggle = document.getElementById("navToggle");
+const siteNav = document.getElementById("siteNav");
+
+function onScroll() {
+  header.classList.toggle("scrolled", window.scrollY > 40);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+navToggle.addEventListener("click", () => {
+  const open = siteNav.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+
+siteNav.querySelectorAll("a").forEach((link) =>
+  link.addEventListener("click", () => {
+    siteNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  })
+);
+
+/* ------------------------------------------------------------
+   5. SCROLL-REVEAL ANIMATIONS
+   ------------------------------------------------------------ */
+const revealEls = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("in-view"));
+}
+
+/* ------------------------------------------------------------
+   6. ENQUIRY FORM → WHATSAPP (no data stored anywhere)
+   ------------------------------------------------------------ */
+const form = document.getElementById("enquiryForm");
+const formStatus = document.getElementById("formStatus");
+
+function setError(inputId, errorId, show) {
+  document.getElementById(inputId).setAttribute("aria-invalid", show ? "true" : "false");
+  document.getElementById(errorId).classList.toggle("visible", show);
+}
+
+function validateField(inputId, errorId, validate) {
+  const value = document.getElementById(inputId).value.trim();
+  const ok = validate(value);
+  setError(inputId, errorId, !ok);
+  return ok;
+}
+
+function nameOK(v) { return v.length >= 2; }
+function mobileOK(v) { return /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")); }
+function selectOK(v) { return v !== ""; }
+function messageOK(v) { return v.length >= 3; }
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const language = document.getElementById("language").value;
+  const interest = document.getElementById("interest").value;
+  const message = document.getElementById("message").value.trim();
+
+  const checks = [
+    validateField("fullName", "fullNameError", nameOK),
+    validateField("mobile", "mobileError", mobileOK),
+    validateField("language", "languageError", selectOK),
+    validateField("interest", "interestError", selectOK),
+    validateField("message", "messageError", messageOK),
+  ];
+
+  if (checks.includes(false)) {
+    const firstInvalid = form.querySelector('[aria-invalid="true"]');
+    if (firstInvalid) firstInvalid.focus();
+    formStatus.textContent = "";
+    formStatus.classList.remove("visible");
+    return;
+  }
+
+  const text = [
+    `Hello ${OWNER_NAME}! I have an enquiry:`,
+    "",
+    `Full Name: ${fullName}`,
+    `Mobile: ${mobile}`,
+    `Preferred Language: ${language}`,
+    `Area of Interest: ${interest}`,
+    `Message: ${message}`,
+  ].join("\n");
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank", "noopener");
+
+  formStatus.textContent = "Opening WhatsApp with your enquiry pre-filled — just press send!";
+  formStatus.classList.remove("error");
+  formStatus.classList.add("visible");
+  form.reset();
+});
+
+/* Live re-validation once a field was marked invalid */
+["fullName", "mobile", "message"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", (e) => {
+    if (e.target.getAttribute("aria-invalid") === "true") {
+      const errorId = `${id}Error`;
+      const validate = { fullName: nameOK, mobile: mobileOK, message: messageOK }[id];
+      setError(id, errorId, !validate(e.target.value.trim()));
+    }
+  });
+});
+
+["language", "interest"].forEach((id) => {
+  document.getElementById(id).addEventListener("change", () => {
+    if (document.getElementById(id).getAttribute("aria-invalid") === "true") {
+      setError(id, `${id}Error`, !selectOK(document.getElementById(id).value));
+    }
+  });
+});
